@@ -8,32 +8,29 @@ type MovieGridProps = {
 
 export function MovieGrid({ movies, onSelect }: MovieGridProps) {
   return (
-    <>
-      {movies.length > 0 && (
-        <ul className={styles.grid}>
-          {movies.map(movie => (
-            <li key={movie.id}>
-              <button
-                type="button"
-                className={styles.card}
-                onClick={() => onSelect(movie)}
-              >
-                {movie.poster_path ? (
-                  <img
-                    className={styles.image}
-                    src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
-                    alt={movie.title}
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className={styles.placeholder}>No poster</div>
-                )}
-                <h2 className={styles.title}>{movie.title}</h2>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </>
+    <ul className={styles.grid}>
+      {movies.length > 0 &&
+        movies.map(movie => (
+          <li key={movie.id}>
+            <button
+              type="button"
+              className={styles.card}
+              onClick={() => onSelect(movie)}
+            >
+              {movie.poster_path ? (
+                <img
+                  className={styles.image}
+                  src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+                  alt={movie.title}
+                  loading="lazy"
+                />
+              ) : (
+                <div className={styles.placeholder}>No poster</div>
+              )}
+              <h2 className={styles.title}>{movie.title}</h2>
+            </button>
+          </li>
+        ))}
+    </ul>
   );
 }
